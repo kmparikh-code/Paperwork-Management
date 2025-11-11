@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Paperwork Guide | Mossy Creek Wealth</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Toast Notification Container -->
+    <div id="toast-container"></div>
+
+    <!-- Navigation Header -->
+    <header class="header">
+        <div class="container">
+            <img src="logo.svg" alt="Mossy Creek Wealth" class="logo">
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    Drowning in Paperwork? Here's What to Keep <span class="nowrap">(and What to Toss)</span>
+                </h1>
+                <p class="hero-subtitle">
+                    The busy person's guide to stress-free document organization
+                </p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="scrollToSection('video')">
+                        Watch Trent's Message
+                        <span class="icon-down">▼</span>
+                    </button>
+                    <button class="btn btn-outline" onclick="handleShare()">
+                        <span class="icon-share">⎙</span>
+                        Share This Guide
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Section -->
+    <section id="video" class="section">
+        <div class="container">
+            <div class="video-wrapper">
+                <div class="section-header">
+                    <h2 class="section-title">A Message from Trent</h2>
+                    <p class="section-description">
+                        Here's my simple system for handling all your financial documents
+                    </p>
+                </div>
+                
+                <div class="video-container">
+                    <video controls class="video">
+                        <source src="https://content.bombbomb.com/fa57ed40-6506-4848-af1a-fb3ac7a87a59_H264Main.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+
+                <div class="benefits-grid">
+                    <div class="benefit-card">
+                        <div class="benefit-icon">⏱</div>
+                        <h3 class="benefit-title">Save Time</h3>
+                        <p class="benefit-text">Know exactly what to keep and what to toss, reducing clutter and confusion.</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon">✓</div>
+                        <h3 class="benefit-title">Stay Compliant</h3>
+                        <p class="benefit-text">Meet IRS requirements and keep proper documentation for tax purposes.</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon">📁</div>
+                        <h3 class="benefit-title">Stay Organized</h3>
+                        <p class="benefit-text">Build a simple system that makes finding documents easy when you need them.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Paperwork Guide Section -->
+    <section id="guide" class="section section-alt">
+        <div class="container">
+            <div class="guide-wrapper">
+                <div class="section-header">
+                    <h2 class="section-title">Your Complete Paperwork Guide</h2>
+                    
+
+                </div>
+
+                <!-- Introduction Card -->
+                <div class="intro-card">
+                    <h3 class="intro-title">We Know You're Receiving a Lot of Mail</h3>
+                    <p class="intro-text">
+                        This guide helps you sort through the flood of financial documents—showing you exactly what deserves space in your locked filing cabinet or password-protected digital storage and what you can confidently discard.
+                    </p>
+                </div>
+
+                <!-- Storage Legend -->
+                <div class="storage-legend">
+                    <div class="legend-item">
+                        <span class="badge badge-digital">💾 Digital</span>
+                        <span class="legend-text">Store electronically</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="badge badge-physical">📄 Physical</span>
+                        <span class="legend-text">Keep paper copy</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="badge badge-both">💾📄 Both</span>
+                        <span class="legend-text">Keep both versions</span>
+                    </div>
+                </div>
+
+                <p class="click-instruction">Click on the boxes below</p>
+
+                <!-- Category Boxes -->
+                <div id="categories-container">
+                    <!-- From Mossy Creek Wealth -->
+                    <div class="category-box" id="category-advisor" data-category="advisor">
+                        <button class="category-header" onclick="toggleCategory('advisor')">
+                            <h3 class="category-title">From Mossy Creek Wealth</h3>
+                            <span class="category-icon" id="icon-advisor">▶</span>
+                        </button>
+                        <div class="category-content" id="content-advisor">
+                            <!-- Documents will be inserted by JavaScript -->
+                       </div>
+                </div>
+
+                <!-- From Your Custodian (Fidelity) -->
+                    <div class="category-box" id="category-custodian" data-category="custodian">
+                        <button class="category-header" onclick="toggleCategory('custodian')">
+                            <h3 class="category-title">From Your Custodian (Fidelity)</h3>
+                            <span class="category-icon" id="icon-custodian">▶</span>
+                        </button>
+                        <div class="category-content" id="content-custodian">
+                            <!-- Documents will be inserted by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Tax Forms -->
+                    <div class="category-box" id="category-tax" data-category="tax">
+                        <button class="category-header" onclick="toggleCategory('tax')">
+                            <h3 class="category-title">Tax Forms</h3>
+                            <span class="category-icon" id="icon-tax">▶</span>
+                        </button>
+                        <div class="category-content" id="content-tax">
+                            <!-- Documents will be inserted by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Other Important Paperwork -->
+                    <div class="category-box" id="category-other" data-category="other">
+                        <button class="category-header" onclick="toggleCategory('other')">
+                            <h3 class="category-title">Other Important Paperwork</h3>
+                            <span class="category-icon" id="icon-other">▶</span>
+                        </button>
+                        <div class="category-content" id="content-other">
+                            <!-- Documents will be inserted by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- General Rules -->
+                <div class="rules-section">
+                    <h3 class="rules-title">General Rules of Thumb</h3>
+                    
+                    <div class="rule-group">
+                        <h4 class="rule-subtitle">Keep for 7 years:</h4>
+                        <p class="rule-text">Anything tax-related (the IRS can audit back 6 years in some cases)</p>
+                    </div>
+
+                    <div class="rule-group">
+                        <h4 class="rule-subtitle">Keep permanently:</h4>
+                        <ul class="rule-list">
+                            <li>Anything proving you paid taxes on money you contributed (like non-deductible IRA contributions)</li>
+                            <li>Roth conversion records (proves taxes were paid on converted amounts)</li>
+                            <li>Estate planning documents (current versions)</li>
+                            <li>Records of home improvements (affects capital gains when you sell)</li>
+                            <li>Cost basis documentation until 7 years after you sell the investment</li>
+                        </ul>
+                    </div>
+
+                    <div class="rule-group">
+                        <h4 class="rule-subtitle">Security:</h4>
+                        <p class="rule-text"><strong>Shred, don't just toss:</strong> Anything with your account numbers or Social Security number</p>
+                    </div>
+
+                    <div class="rule-group">
+                        <h4 class="rule-subtitle">Go Digital:</h4>
+                        <p class="rule-text">Most custodians let you access years of statements online - opt in to e-delivery to reduce the flood. Just remember to:</p>
+                        <ul class="rule-list">
+                            <li>Download and save year-end statements</li>
+                            <li>Organize files by year and category</li>
+                            <li>Back up your digital records</li>
+                            <li>Use password-protected or encrypted storage</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Still Not Sure Card -->
+                <div class="not-sure-card">
+                    <h3 class="not-sure-title">Still Not Sure?</h3>
+                    <p class="not-sure-text">
+                        When in doubt, hold onto it for the current tax year. If you haven't needed it after filing your taxes, it's probably safe to shred. And you can always reach out to us if you're not sure about something.
+                    </p>
+                </div>
+
+                <!-- Quick Reference Table -->
+                <div class="table-section">
+                    <h3 class="table-title">Quick Reference: Retention Timeline</h3>
+                    <div class="table-wrapper">
+                        <table class="retention-table">
+                            <thead>
+                                <tr>
+                                    <th>Document Type</th>
+                                    <th>How Long</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Year-end investment statements</td><td>7 years</td></tr>
+                                <tr><td>Tax returns and supporting documents</td><td>7 years (or permanently)</td></tr>
+                                <tr><td>IRA contribution records (Form 5498)</td><td>Permanently</td></tr>
+                                <tr><td>Roth conversion records</td><td>Permanently</td></tr>
+                                <tr><td>Cost basis documentation</td><td>Until 7 years after sale</td></tr>
+                                <tr><td>Estate planning documents</td><td>Permanently (current version)</td></tr>
+                                <tr><td>Beneficiary designations</td><td>Permanently (current version)</td></tr>
+                                <tr><td>Trade confirmations</td><td>Until reconciled (or 7 years after sale)</td></tr>
+                                <tr><td>Fee invoices</td><td>7 years</td></tr>
+                                <tr><td>Monthly statements</td><td>Until year-end statement arrives</td></tr>
+                                <tr><td>Performance reports</td><td>Current year only</td></tr>
+                                <tr><td>Proxy notices</td><td>After you've acted</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+        <div class="container">
+            <div class="contact-content">
+                <h2 class="contact-title">Questions About Your Paperwork?</h2>
+                <p class="contact-text">We're here to help. If you're unsure about any document you've received, reach out to us.</p>
+                <a href="https://meetings.hubspot.com/trent-byerly/website-client-trent-office-meeting?uuid=7c58956c-40cd-47cf-bdad-ce75dbe77737" class="btn btn-contact" target="_blank">Contact Us</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-text">© 2025 Mossy Creek Wealth. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
